@@ -95,33 +95,33 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import ThemePicker from '@/components/ThemePicker.vue'
-import { usePreferencesStore } from '@/store'
+import { computed, ref } from "vue";
+import ThemePicker from "@/components/ThemePicker.vue";
+import { usePreferencesStore } from "@/store";
 
-const preferences = usePreferencesStore()
-const profileName = ref(preferences.profileName)
-const email = ref(preferences.email)
-const workspaceName = ref(preferences.workspaceName)
+const preferences = usePreferencesStore();
+const profileName = ref(preferences.profileName);
+const email = ref(preferences.email);
+const workspaceName = ref(preferences.workspaceName);
 const emailNotifications = computed({
   get: () => preferences.emailNotifications,
-  set: (enabled: boolean) => preferences.setEmailNotifications(enabled)
-})
-const savedMessage = ref('')
+  set: (enabled: boolean) => preferences.setEmailNotifications(enabled),
+});
+const savedMessage = ref("");
 
 function announceSaved(message: string) {
-  savedMessage.value = message
-  window.setTimeout(() => (savedMessage.value = ''), 2400)
+  savedMessage.value = message;
+  window.setTimeout(() => (savedMessage.value = ""), 2400);
 }
 
 function saveProfile() {
-  preferences.updateProfile(profileName.value, email.value)
-  announceSaved('Profile saved')
+  preferences.updateProfile(profileName.value, email.value);
+  announceSaved("Profile saved");
 }
 
 function saveWorkspace() {
-  preferences.updateWorkspaceName(workspaceName.value)
-  announceSaved('Workspace saved')
+  preferences.updateWorkspaceName(workspaceName.value);
+  announceSaved("Workspace saved");
 }
 </script>
 

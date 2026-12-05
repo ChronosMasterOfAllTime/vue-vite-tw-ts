@@ -48,81 +48,81 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref } from "vue";
 
-type ActivityKind = 'Project' | 'Account' | 'Workspace'
-type ActivityFilter = 'All activity' | ActivityKind
+type ActivityKind = "Project" | "Account" | "Workspace";
+type ActivityFilter = "All activity" | ActivityKind;
 
 const filters: ActivityFilter[] = [
-  'All activity',
-  'Project',
-  'Account',
-  'Workspace'
-]
-const selectedFilter = ref<ActivityFilter>('All activity')
+  "All activity",
+  "Project",
+  "Account",
+  "Workspace",
+];
+const selectedFilter = ref<ActivityFilter>("All activity");
 const activity = [
   {
     id: 1,
-    kind: 'Project' as ActivityKind,
-    icon: 'Check',
-    actor: 'You',
-    action: 'completed',
-    subject: 'Discovery interviews',
-    detail: 'Northstar dashboard · Product research',
-    when: 'Today, 10:42 AM',
-    datetime: '2026-12-05T10:42:00'
+    kind: "Project" as ActivityKind,
+    icon: "Check",
+    actor: "You",
+    action: "completed",
+    subject: "Discovery interviews",
+    detail: "Northstar dashboard · Product research",
+    when: "Today, 10:42 AM",
+    datetime: "2026-12-05T10:42:00",
   },
   {
     id: 2,
-    kind: 'Workspace' as ActivityKind,
-    icon: 'User',
-    actor: 'You',
-    action: 'updated your profile',
-    subject: '',
-    detail: 'Account settings',
-    when: 'Yesterday',
-    datetime: '2026-12-04T15:18:00'
+    kind: "Workspace" as ActivityKind,
+    icon: "User",
+    actor: "You",
+    action: "updated your profile",
+    subject: "",
+    detail: "Account settings",
+    when: "Yesterday",
+    datetime: "2026-12-04T15:18:00",
   },
   {
     id: 3,
-    kind: 'Project' as ActivityKind,
-    icon: 'Folder',
-    actor: 'You',
-    action: 'created',
-    subject: 'Mobile onboarding',
-    detail: 'Project · Planning',
-    when: 'Dec 3',
-    datetime: '2026-12-03T09:30:00'
+    kind: "Project" as ActivityKind,
+    icon: "Folder",
+    actor: "You",
+    action: "created",
+    subject: "Mobile onboarding",
+    detail: "Project · Planning",
+    when: "Dec 3",
+    datetime: "2026-12-03T09:30:00",
   },
   {
     id: 4,
-    kind: 'Account' as ActivityKind,
-    icon: 'Bell',
-    actor: 'You',
-    action: 'changed notification preferences',
-    subject: '',
-    detail: 'Email updates enabled',
-    when: 'Dec 2',
-    datetime: '2026-12-02T13:06:00'
+    kind: "Account" as ActivityKind,
+    icon: "Bell",
+    actor: "You",
+    action: "changed notification preferences",
+    subject: "",
+    detail: "Email updates enabled",
+    when: "Dec 2",
+    datetime: "2026-12-02T13:06:00",
   },
   {
     id: 5,
-    kind: 'Project' as ActivityKind,
-    icon: 'ChartLine',
-    actor: 'You',
-    action: 'moved a milestone in',
-    subject: 'Northstar dashboard',
-    detail: 'Milestone · Design review',
-    when: 'Dec 1',
-    datetime: '2026-12-01T11:24:00'
-  }
-]
+    kind: "Project" as ActivityKind,
+    icon: "ChartLine",
+    actor: "You",
+    action: "moved a milestone in",
+    subject: "Northstar dashboard",
+    detail: "Milestone · Design review",
+    when: "Dec 1",
+    datetime: "2026-12-01T11:24:00",
+  },
+];
 
 const visibleActivity = computed(() =>
-  selectedFilter.value === 'All activity'
+  selectedFilter.value === "All activity"
     ? activity
-    : activity.filter((item) => item.kind === selectedFilter.value)
-)
+    : activity.filter((item) => item.kind === selectedFilter.value),
+);
 </script>
 
 <style lang="sass" scoped>
