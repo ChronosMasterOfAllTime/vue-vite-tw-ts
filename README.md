@@ -2,10 +2,17 @@
 <br />
 [![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FChronosMasterOfAllTime%2Fvue-vite-tw-ts.svg?type=small)](https://app.fossa.com/projects/git%2Bgithub.com%2FChronosMasterOfAllTime%2Fvue-vite-tw-ts?ref=badge_small)
 
-
 # Vue 3 + Typescript + Vite
 
 This template should help get you started developing with Vue 3 and Typescript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+
+## Included examples
+
+- **Overview** demonstrates shared Pinia state, an interactive progress indicator, and responsive layout.
+- **Projects** demonstrates search, status filters, and creating a project.
+- **Activity** demonstrates categorized activity feeds and routed links.
+- **Settings** demonstrates profile/workspace forms, persisted notifications, and a Light/System/Dark theme preference.
+- The sidebar, account menu, route transitions, and mobile navigation are ready to extend.
 
 ## Recommended IDE Setup
 
@@ -18,8 +25,8 @@ Since TypeScript cannot handle type information for `.vue` imports, they are shi
 ## Getting started
 
 - Install [node LTS](https://nodejs.org/en/download/)
-  - Currently 20.x (deprecated) and 22.x (current) are supported
-- run `npm i` in the root dir to install all dependencies
+  - Node 26.x is used in CI
+- Run `npm install` in the repository root to install dependencies
 
 ## Commands
 
@@ -36,10 +43,10 @@ Since TypeScript cannot handle type information for `.vue` imports, they are shi
 - `npm run coverage`
   - Runs all unit tests in `test/unit` with coverage reports (uses **vitest**)
 - `npm run test:e2e`
-  - Starts a local dev server and starts the Cypress interactive test runner
+  - Generates and runs Playwright BDD tests from Gherkin feature files
 - `npm run test:e2e:headless`
-  - Starts a local dev server and starts the Cypress headless test runner
+  - Runs the Playwright BDD suite in the same headless default mode
 - `npm run lint`
-  - Run linter checks (configurable via `.eslintrc`)
+  - Run Biome lint and formatting checks with safe fixes
 - `npm run format`
-  - Run Prettier formatting for all files
+  - Format the repository with Biome

@@ -1,31 +1,21 @@
-import { Given, When, Then } from '@badeball/cypress-cucumber-preprocessor'
+import { expect } from '@playwright/test'
+import { createBdd } from 'playwright-bdd'
 
-When(
-  'I click on the {string} button {int} times',
-  (attr: string, times: number) => {
-    const el = cy.dataCy(attr)
+const { When, Then } = createBdd()
 
-    for (let i = 0; i < times; i++) {
-      el.click()
-    }
+When('I click on the {string} button {int} times', async ({ page }, id: string, times: number) => {
+  const button = page.locator(`[data-cy="${id}"]`)
+  for (let count = 0; count < times; count++) {
+    await button.click()
   }
-)
+})
 
-Then(
-  'The {string} button should say {string} and be disabled',
-  (attr: string, message: string) => {
-    const el = cy.dataCy(attr)
+Then('The {string} button should say {string} and be disabled', async ({ page }, id: string, message: string) => {
+  const button = page.locator(`[data-cy="${id}"]`)
+  await expect(button).toHaveText(message)
+  await expect(button).toBeDisabled()
+})
 
-    el.should('have.text', message)
-    el.should('be.disabled')
-  }
-)
-
-Then(
-  'The {string} switch should say {string}',
-  (attr: string, message: string) => {
-    const el = cy.dataCy(attr)
-
-    el.should('include.text', message)
-  }
-)
+Then('The {string} switch should say {string}', async ({ page }, id: string, message: string) => {
+  await expect(page.locator(`[data-cy="${id}"]`)).toContainText(message)
+})

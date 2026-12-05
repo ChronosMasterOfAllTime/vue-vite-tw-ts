@@ -5,7 +5,8 @@ dist-ssr
 *.local
 coverage
 yarn-error.log
-/cypress
-/.nyc_output
+.features-gen
+test-results
+playwright-report
 reports
-cucumber-messages.ndjson
+/test-results
