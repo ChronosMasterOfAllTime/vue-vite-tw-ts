@@ -38,7 +38,7 @@ Feature: HelloWorld
     Scenario: Mouseover/leave the sidebar
         Given I open the home page
         And I can see the "sidebar" element
-        When I trigger the "mouseover" event on the "sidebar" element
+        When I hover over the "sidebar" element
         Then The "max-width" style on the "sidebar" element should be "240px"
-        When I trigger the "mouseleave" event on the "sidebar" element
+        When I move the pointer to the ".workspace" element
         Then The "max-width" style on the "sidebar" element should be "72px"
