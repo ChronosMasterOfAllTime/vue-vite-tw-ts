@@ -114,145 +114,145 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 
 interface ChatMessage {
-  id: number;
-  role: "assistant" | "user";
-  text: string;
+  id: number
+  role: 'assistant' | 'user'
+  text: string
 }
 
 interface Conversation {
-  id: number;
-  title: string;
-  messages: ChatMessage[];
+  id: number
+  title: string
+  messages: ChatMessage[]
 }
 
-let nextId = 10;
-const open = ref(false);
-const draft = ref("");
-const messageList = ref<HTMLElement | null>(null);
-const launcher = ref<HTMLButtonElement | null>(null);
-const messageInput = ref<HTMLTextAreaElement | null>(null);
+let nextId = 10
+const open = ref(false)
+const draft = ref('')
+const messageList = ref<HTMLElement | null>(null)
+const launcher = ref<HTMLButtonElement | null>(null)
+const messageInput = ref<HTMLTextAreaElement | null>(null)
 const conversations = ref<Conversation[]>([
   {
     id: 1,
-    title: "Project brief",
+    title: 'Project brief',
     messages: [
       {
         id: 1,
-        role: "assistant",
-        text: "I can help shape a project brief. Start with the outcome you want to create.",
+        role: 'assistant',
+        text: 'I can help shape a project brief. Start with the outcome you want to create.'
       },
       {
         id: 2,
-        role: "user",
-        text: "What should a useful brief include?",
+        role: 'user',
+        text: 'What should a useful brief include?'
       },
       {
         id: 3,
-        role: "assistant",
-        text: "Try an outcome, audience, owner, and first milestone. Keep the first draft short enough to review together.",
-      },
-    ],
+        role: 'assistant',
+        text: 'Try an outcome, audience, owner, and first milestone. Keep the first draft short enough to review together.'
+      }
+    ]
   },
   {
     id: 2,
-    title: "Sprint retro",
+    title: 'Sprint retro',
     messages: [
       {
         id: 4,
-        role: "assistant",
-        text: "A retrospective works best when the team leaves with one specific experiment.",
+        role: 'assistant',
+        text: 'A retrospective works best when the team leaves with one specific experiment.'
       },
       {
         id: 5,
-        role: "user",
-        text: "How do we turn feedback into an action?",
+        role: 'user',
+        text: 'How do we turn feedback into an action?'
       },
       {
         id: 6,
-        role: "assistant",
-        text: "Choose one observation, name an owner, and agree when you will check whether the change helped.",
-      },
-    ],
-  },
-]);
-const activeConversationId = ref(1);
+        role: 'assistant',
+        text: 'Choose one observation, name an owner, and agree when you will check whether the change helped.'
+      }
+    ]
+  }
+])
+const activeConversationId = ref(1)
 const activeConversation = computed(
   () =>
     conversations.value.find(
-      (conversation) => conversation.id === activeConversationId.value,
-    ) ?? conversations.value[0],
-);
+      (conversation) => conversation.id === activeConversationId.value
+    ) ?? conversations.value[0]
+)
 
 function sampleReply(text: string) {
   if (/project|brief|milestone/i.test(text)) {
-    return "A useful next step is to write down the outcome, the owner, and one milestone you can review.";
+    return 'A useful next step is to write down the outcome, the owner, and one milestone you can review.'
   }
   if (/team|retro|feedback/i.test(text)) {
-    return "Turn one observation into a small experiment, assign an owner, and pick a date to review it.";
+    return 'Turn one observation into a small experiment, assign an owner, and pick a date to review it.'
   }
-  return "This is a canned sample reply. Connect your own assistant service to make this conversation dynamic.";
+  return 'This is a canned sample reply. Connect your own assistant service to make this conversation dynamic.'
 }
 
 function sendMessage() {
-  const text = draft.value.trim();
-  if (!text) return;
+  const text = draft.value.trim()
+  if (!text) return
 
-  activeConversation.value.messages.push({ id: nextId++, role: "user", text });
+  activeConversation.value.messages.push({ id: nextId++, role: 'user', text })
   activeConversation.value.messages.push({
     id: nextId++,
-    role: "assistant",
-    text: sampleReply(text),
-  });
-  draft.value = "";
+    role: 'assistant',
+    text: sampleReply(text)
+  })
+  draft.value = ''
 }
 
 function startConversation() {
-  const id = nextId++;
+  const id = nextId++
   conversations.value.unshift({
     id,
-    title: "New conversation",
+    title: 'New conversation',
     messages: [
       {
         id: nextId++,
-        role: "assistant",
-        text: "This is a local sample thread. Add a prompt to try the canned reply examples.",
-      },
-    ],
-  });
-  activeConversationId.value = id;
+        role: 'assistant',
+        text: 'This is a local sample thread. Add a prompt to try the canned reply examples.'
+      }
+    ]
+  })
+  activeConversationId.value = id
 }
 
 function handleKeydown(event: KeyboardEvent) {
-  if (event.key === "Escape" && open.value) closeAssistant();
+  if (event.key === 'Escape' && open.value) closeAssistant()
 }
 
 async function openAssistant() {
-  open.value = true;
-  document.addEventListener("keydown", handleKeydown);
-  await nextTick();
-  messageInput.value?.focus();
+  open.value = true
+  document.addEventListener('keydown', handleKeydown)
+  await nextTick()
+  messageInput.value?.focus()
 }
 
 function closeAssistant() {
-  open.value = false;
-  document.removeEventListener("keydown", handleKeydown);
-  void nextTick(() => launcher.value?.focus());
+  open.value = false
+  document.removeEventListener('keydown', handleKeydown)
+  void nextTick(() => launcher.value?.focus())
 }
 
 watch(
   () => activeConversation.value.messages.length,
   async () => {
-    await nextTick();
+    await nextTick()
     if (messageList.value) {
-      messageList.value.scrollTop = messageList.value.scrollHeight;
+      messageList.value.scrollTop = messageList.value.scrollHeight
     }
-  },
-);
+  }
+)
 
-onBeforeUnmount(() => document.removeEventListener("keydown", handleKeydown));
+onBeforeUnmount(() => document.removeEventListener('keydown', handleKeydown))
 </script>
 
 <style lang="sass" scoped>

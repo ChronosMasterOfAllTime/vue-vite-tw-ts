@@ -23,25 +23,25 @@
 </template>
 
 <script setup lang="ts">
-import type { ThemePreference } from "@/store";
-import { usePreferencesStore } from "@/store";
+import type { ThemePreference } from '@/store'
+import { usePreferencesStore } from '@/store'
 
 const props = withDefaults(
   defineProps<{ selectorPrefix?: string; compact?: boolean }>(),
-  { selectorPrefix: "theme", compact: false },
-);
+  { selectorPrefix: 'theme', compact: false }
+)
 
-const preferences = usePreferencesStore();
+const preferences = usePreferencesStore()
 
 const options: Array<{
-  value: ThemePreference;
-  label: string;
-  icon: string;
+  value: ThemePreference
+  label: string
+  icon: string
 }> = [
-  { value: "light", label: "Light", icon: "Sun" },
-  { value: "system", label: "System", icon: "Desktop" },
-  { value: "dark", label: "Dark", icon: "Moon" },
-];
+  { value: 'light', label: 'Light', icon: 'Sun' },
+  { value: 'system', label: 'System', icon: 'Desktop' },
+  { value: 'dark', label: 'Dark', icon: 'Moon' }
+]
 </script>
 
 <style lang="sass" scoped>

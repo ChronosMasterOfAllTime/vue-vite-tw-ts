@@ -1,6 +1,6 @@
-import { getFontAwesomeComponent, IconName } from '@/components'
 import { IconProps, NIcon } from 'naive-ui'
 import { h, VNodeProps } from 'vue'
+import { getFontAwesomeComponent, IconName } from '@/components'
 
 type RawProps = VNodeProps & {
   __v_isVNode?: never

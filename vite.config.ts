@@ -1,45 +1,45 @@
 /// <reference types="vitest" />
 
-import { defineConfig, Plugin } from "vite";
-import tailwindcss from "@tailwindcss/vite";
-import vue from "@vitejs/plugin-vue";
+import tailwindcss from '@tailwindcss/vite'
+import vue from '@vitejs/plugin-vue'
+import { defineConfig, Plugin } from 'vite'
 
-const plugins: Array<Plugin> = [vue(), ...tailwindcss()];
+const plugins: Array<Plugin> = [vue(), ...tailwindcss()]
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
   plugins,
   css: {
-    transformer: "postcss",
+    transformer: 'postcss'
   },
   test: {
-    exclude: [".features-gen/**", "node_modules/**", "dist/**"],
+    exclude: ['.features-gen/**', 'node_modules/**', 'dist/**'],
     server: {
       deps: {
-        inline: ["date-fns"],
-      },
+        inline: ['date-fns']
+      }
     },
-    environment: "happy-dom",
+    environment: 'happy-dom',
     globals: true,
     coverage: {
       all: true,
-      exclude: ["*.config.{ts,js}", "**/*.d.ts", "src/main.ts", "dist", "test"],
+      exclude: ['*.config.{ts,js}', '**/*.d.ts', 'src/main.ts', 'dist', 'test'],
       functions: 80,
       branches: 80,
-      statements: 80,
-    },
+      statements: 80
+    }
   },
   resolve: {
-    tsconfigPaths: true,
+    tsconfigPaths: true
   },
   build: {
-    cssMinify: "esbuild",
-    sourcemap: mode === "production" ? false : "inline",
+    cssMinify: 'esbuild',
+    sourcemap: mode === 'production' ? false : 'inline'
   },
   server: {
-    host: "0.0.0.0",
+    host: '0.0.0.0',
     port: 5173,
     strictPort: true,
-    allowedHosts: true,
-  },
-}));
+    allowedHosts: true
+  }
+}))

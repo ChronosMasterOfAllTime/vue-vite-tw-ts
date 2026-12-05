@@ -1,18 +1,18 @@
+import { App, Plugin } from 'vue'
 import vendorPlugins, {
   getFontAwesomeComponent,
   getIconHTML,
-  IconName,
-} from "./vendor";
-import { App, Plugin } from "vue";
+  IconName
+} from './vendor'
 
-const globalPlugins = [...vendorPlugins];
+const globalPlugins = [...vendorPlugins]
 
 export const globalComponents = {
   install(app: App) {
     for (const { install } of globalPlugins) {
-      install?.(app);
+      install?.(app)
     }
-  },
-} as Plugin;
+  }
+} as Plugin
 
-export { getFontAwesomeComponent, getIconHTML, IconName };
+export { getFontAwesomeComponent, getIconHTML, IconName }

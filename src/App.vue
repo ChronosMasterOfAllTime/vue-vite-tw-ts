@@ -36,8 +36,8 @@
             :title="item.label"
           >
             <span class="nav-icon"
-              ><component :is="item.icon" aria-hidden="true"
-            /></span>
+              ><component :is="item.icon" aria-hidden="true" /></span
+            >
             <span class="nav-label">{{ item.label }}</span>
           </RouterLink>
         </nav>
@@ -100,64 +100,64 @@
 </template>
 
 <script setup lang="ts">
-import { darkTheme, lightTheme } from "naive-ui";
-import { computed, onBeforeUnmount, onMounted, ref } from "vue";
-import { useRoute } from "vue-router";
-import AssistantDemo from "@/components/AssistantDemo.vue";
-import ThemePicker from "@/components/ThemePicker.vue";
-import { appTheme } from "@/lib";
-import { usePreferencesStore } from "@/store";
+import { darkTheme, lightTheme } from 'naive-ui'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
+import AssistantDemo from '@/components/AssistantDemo.vue'
+import ThemePicker from '@/components/ThemePicker.vue'
+import { appTheme } from '@/lib'
+import { usePreferencesStore } from '@/store'
 
-const route = useRoute();
-const preferences = usePreferencesStore();
-const accountMenu = ref<HTMLDetailsElement | null>(null);
-const expanded = ref(false);
-const theme = computed(() => (preferences.isDark ? darkTheme : lightTheme));
-const pageTitle = computed(() => String(route.meta.title ?? "Overview"));
+const route = useRoute()
+const preferences = usePreferencesStore()
+const accountMenu = ref<HTMLDetailsElement | null>(null)
+const expanded = ref(false)
+const theme = computed(() => (preferences.isDark ? darkTheme : lightTheme))
+const pageTitle = computed(() => String(route.meta.title ?? 'Overview'))
 const profileInitials = computed(() =>
   preferences.profileName
     .split(/\s+/)
     .slice(0, 2)
     .map((part) => part.charAt(0).toUpperCase())
-    .join(""),
-);
+    .join('')
+)
 
 const navItems = [
   {
-    name: "overview",
-    label: "Overview",
-    icon: "House",
-    to: { name: "overview" },
+    name: 'overview',
+    label: 'Overview',
+    icon: 'House',
+    to: { name: 'overview' }
   },
   {
-    name: "projects",
-    label: "Projects",
-    icon: "Folder",
-    to: { name: "projects" },
+    name: 'projects',
+    label: 'Projects',
+    icon: 'Folder',
+    to: { name: 'projects' }
   },
   {
-    name: "activity",
-    label: "Activity",
-    icon: "ChartLine",
-    to: { name: "activity" },
-  },
-];
+    name: 'activity',
+    label: 'Activity',
+    icon: 'ChartLine',
+    to: { name: 'activity' }
+  }
+]
 
-let systemThemeQuery: MediaQueryList | undefined;
+let systemThemeQuery: MediaQueryList | undefined
 
 function updateSystemTheme(event: MediaQueryListEvent) {
-  preferences.setSystemTheme(event.matches);
+  preferences.setSystemTheme(event.matches)
 }
 
 function handleSidebarFocusOut(event: FocusEvent) {
-  const sidebar = event.currentTarget as HTMLElement;
+  const sidebar = event.currentTarget as HTMLElement
   if (!sidebar.contains(event.relatedTarget as Node | null)) {
-    expanded.value = false;
+    expanded.value = false
   }
 }
 
 function closeAccountMenu() {
-  if (accountMenu.value) accountMenu.value.open = false;
+  if (accountMenu.value) accountMenu.value.open = false
 }
 
 function handleDocumentPointerDown(event: PointerEvent) {
@@ -165,32 +165,32 @@ function handleDocumentPointerDown(event: PointerEvent) {
     accountMenu.value &&
     !accountMenu.value.contains(event.target as Node | null)
   ) {
-    closeAccountMenu();
+    closeAccountMenu()
   }
 }
 
 function handleDocumentKeydown(event: KeyboardEvent) {
-  if (event.key === "Escape" && accountMenu.value?.open) {
-    closeAccountMenu();
-    accountMenu.value.querySelector("summary")?.focus();
+  if (event.key === 'Escape' && accountMenu.value?.open) {
+    closeAccountMenu()
+    accountMenu.value.querySelector('summary')?.focus()
   }
 }
 
 onMounted(() => {
-  document.addEventListener("pointerdown", handleDocumentPointerDown);
-  document.addEventListener("keydown", handleDocumentKeydown);
-  if (typeof window.matchMedia === "function") {
-    systemThemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    preferences.setSystemTheme(systemThemeQuery.matches);
-    systemThemeQuery.addEventListener("change", updateSystemTheme);
+  document.addEventListener('pointerdown', handleDocumentPointerDown)
+  document.addEventListener('keydown', handleDocumentKeydown)
+  if (typeof window.matchMedia === 'function') {
+    systemThemeQuery = window.matchMedia('(prefers-color-scheme: dark)')
+    preferences.setSystemTheme(systemThemeQuery.matches)
+    systemThemeQuery.addEventListener('change', updateSystemTheme)
   }
-});
+})
 
 onBeforeUnmount(() => {
-  document.removeEventListener("pointerdown", handleDocumentPointerDown);
-  document.removeEventListener("keydown", handleDocumentKeydown);
-  systemThemeQuery?.removeEventListener("change", updateSystemTheme);
-});
+  document.removeEventListener('pointerdown', handleDocumentPointerDown)
+  document.removeEventListener('keydown', handleDocumentKeydown)
+  systemThemeQuery?.removeEventListener('change', updateSystemTheme)
+})
 </script>
 
 <style lang="sass">
