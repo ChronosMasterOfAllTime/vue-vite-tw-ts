@@ -17,6 +17,12 @@
     "lint": "biome check --write src test vite.config.ts playwright.config.ts",
     "format": "biome format --write ."
   },
+  "overrides": {
+    "js-beautify": {
+      "editorconfig": "^4.0.3",
+      "glob": "^14.0.7"
+    }
+  },
   "dependencies": {
     "@headlessui/vue": "^1.7.23",
     "@heroicons/vue": "^2.2.0",
@@ -30,6 +36,7 @@
     "@babel/core": "^8.1.5",
     "@babel/preset-env": "^8.1.5",
     "@babel/types": "^8.1.5",
+    "@biomejs/biome": "2.6.10",
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "@fortawesome/vue-fontawesome": "^3.3.3",
@@ -37,19 +44,15 @@
     "@playwright/test": "^1.65.2",
     "@tailwindcss/aspect-ratio": "^0.4.2",
     "@tailwindcss/forms": "^0.5.11",
-    "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
-    "@biomejs/biome": "2.6.10",
     "@types/node": "^26.6.11",
     "@vitejs/plugin-vue": "^6.1.1",
     "@vitest/coverage-v8": "^5.1.2",
-    "@vitest/ui": "^5.1.2",
     "@vue/compiler-dom": "^3.5.47",
     "@vue/compiler-sfc": "^3.5.47",
     "@vue/server-renderer": "^3.5.47",
     "@vue/test-utils": "^2.6.0",
     "babel-loader": "^10.1.1",
-    "c8": "^12.0.0",
     "concurrently": "^10.1.0",
     "esbuild": "^0.28.2",
     "happy-dom": "^21.0.4",

@@ -61,26 +61,26 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from "vue";
-import { useMainStore } from "@/store";
+import { computed } from 'vue'
+import { useMainStore } from '@/store'
 
-const main = useMainStore();
-const { incrementCounter } = main;
-const progress = computed(() => Math.min((main.count / 60) * 100, 100));
+const main = useMainStore()
+const { incrementCounter } = main
+const progress = computed(() => Math.min((main.count / 60) * 100, 100))
 
 const message = computed(() => {
-  if (main.count >= 60) return "It's Broken!";
-  if (main.count > 50) return "Uh-oh";
-  if (main.count > 30) return "Slow Down..";
-  if (main.count > 10) return "Great Job!";
-  return "Click Me";
-});
+  if (main.count >= 60) return "It's Broken!"
+  if (main.count > 50) return 'Uh-oh'
+  if (main.count > 30) return 'Slow Down..'
+  if (main.count > 10) return 'Great Job!'
+  return 'Click Me'
+})
 
 const variant = computed(() => {
-  if (main.count >= 60) return "error";
-  if (main.count > 10) return "success";
-  return "primary";
-});
+  if (main.count >= 60) return 'error'
+  if (main.count > 10) return 'success'
+  return 'primary'
+})
 </script>
 
 <style lang="sass" scoped>

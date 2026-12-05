@@ -13,7 +13,7 @@
         @click="showCreate = !showCreate"
       >
         <Plus aria-hidden="true" />
-        <span>{{ showCreate ? "Close" : "New project" }}</span>
+        <span>{{ showCreate ? 'Close' : 'New project' }}</span>
       </button>
     </header>
 
@@ -99,64 +99,64 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, ref } from 'vue'
 
-type ProjectStatus = "Active" | "Planning" | "Complete";
-type ProjectFilter = "All" | ProjectStatus;
+type ProjectStatus = 'Active' | 'Planning' | 'Complete'
+type ProjectFilter = 'All' | ProjectStatus
 
-const statuses: ProjectFilter[] = ["All", "Active", "Planning", "Complete"];
+const statuses: ProjectFilter[] = ['All', 'Active', 'Planning', 'Complete']
 const projects = ref([
   {
     id: 1,
-    name: "Northstar dashboard",
-    owner: "Product team",
-    status: "Active" as ProjectStatus,
-    updated: "Today",
+    name: 'Northstar dashboard',
+    owner: 'Product team',
+    status: 'Active' as ProjectStatus,
+    updated: 'Today'
   },
   {
     id: 2,
-    name: "Mobile onboarding",
-    owner: "Design team",
-    status: "Planning" as ProjectStatus,
-    updated: "Yesterday",
+    name: 'Mobile onboarding',
+    owner: 'Design team',
+    status: 'Planning' as ProjectStatus,
+    updated: 'Yesterday'
   },
   {
     id: 3,
-    name: "Field notes",
-    owner: "Research team",
-    status: "Complete" as ProjectStatus,
-    updated: "Jun 12",
-  },
-]);
-const query = ref("");
-const selectedStatus = ref<ProjectFilter>("All");
-const showCreate = ref(false);
-const draftName = ref("");
+    name: 'Field notes',
+    owner: 'Research team',
+    status: 'Complete' as ProjectStatus,
+    updated: 'Jun 12'
+  }
+])
+const query = ref('')
+const selectedStatus = ref<ProjectFilter>('All')
+const showCreate = ref(false)
+const draftName = ref('')
 
 const visibleProjects = computed(() => {
-  const search = query.value.trim().toLowerCase();
+  const search = query.value.trim().toLowerCase()
   return projects.value.filter((project) => {
-    const matchesText = project.name.toLowerCase().includes(search);
+    const matchesText = project.name.toLowerCase().includes(search)
     const matchesStatus =
-      selectedStatus.value === "All" || project.status === selectedStatus.value;
-    return matchesText && matchesStatus;
-  });
-});
+      selectedStatus.value === 'All' || project.status === selectedStatus.value
+    return matchesText && matchesStatus
+  })
+})
 
 function createProject() {
-  const name = draftName.value.trim();
-  if (!name) return;
+  const name = draftName.value.trim()
+  if (!name) return
   projects.value.unshift({
     id: Date.now(),
     name,
-    owner: "You",
-    status: "Planning",
-    updated: "Just now",
-  });
-  draftName.value = "";
-  selectedStatus.value = "All";
-  query.value = "";
-  showCreate.value = false;
+    owner: 'You',
+    status: 'Planning',
+    updated: 'Just now'
+  })
+  draftName.value = ''
+  selectedStatus.value = 'All'
+  query.value = ''
+  showCreate.value = false
 }
 </script>
 
