@@ -4,7 +4,7 @@ Feature: HelloWorld
 
     Scenario: Navigating Home
         Given I open the home page
-        Then I see "Vite App" in the title
+        Then I see "Chronos Starter" in the title
         Then I should see the "chronos-logo" element
 
     @ignore
@@ -18,20 +18,19 @@ Feature: HelloWorld
 
     Scenario: Switching Dark Mode
         Given I open the home page
-        And I can see the "dark-mode" element
-        When I click on the "dark-mode" element
-        Then The "dark-mode" switch should say "Dark"
+        When I click on the "user-menu-trigger" element
+        And I can see the "menu-theme-dark" element
+        When I click on the "menu-theme-dark" element
         Then The "app" element should have class "dark"
         Given I refresh the page
         Then The "app" element should have class "dark"
 
     Scenario: Switching Light Mode
         Given I open the home page
-        And I can see the "dark-mode" element
-        When I click on the "dark-mode" element
-        Then The "dark-mode" switch should say "Dark"
-        When I click on the "dark-mode" element
-        Then The "dark-mode" switch should say "Light"
+        When I click on the "user-menu-trigger" element
+        And I can see the "menu-theme-dark" element
+        When I click on the "menu-theme-dark" element
+        When I click on the "menu-theme-light" element
         Then The "app" element should not have class "dark"
         Given I refresh the page
         Then The "app" element should not have class "dark"
@@ -39,7 +38,7 @@ Feature: HelloWorld
     Scenario: Mouseover/leave the sidebar
         Given I open the home page
         And I can see the "sidebar" element
-        When I trigger the "mouseover" event on the "sidebar" element
+        When I hover over the "sidebar" element
         Then The "max-width" style on the "sidebar" element should be "240px"
-        When I trigger the "mouseleave" event on the "sidebar" element
-        Then The "max-width" style on the "sidebar" element should be "48px"
+        When I move the pointer to the ".workspace" element
+        Then The "max-width" style on the "sidebar" element should be "72px"

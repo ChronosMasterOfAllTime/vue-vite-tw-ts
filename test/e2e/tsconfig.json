@@ -3,40 +3,17 @@
     "strict": true,
     "module": "esnext",
     "target": "esnext",
-    "lib": [
-      "esnext",
-      "dom"
-    ],
-    "baseUrl": "../..",
-    "types": [
-      "cypress",
-      "node"
-    ], // don't forget node here
+    "lib": ["esnext", "dom"],
+    "types": ["node", "@playwright/test"],
     "esModuleInterop": true,
-    "typeRoots": [
-      "../../node_modules/@types"
-    ],
     "noImplicitAny": false,
     "allowJs": true,
     "sourceMap": true,
+    "moduleResolution": "bundler",
     "paths": {
-      "@e2e/*": [
-        "test/e2e/*"
-      ],
-      "@badeball/cypress-cucumber-preprocessor/*": [
-        "./node_modules/@badeball/cypress-cucumber-preprocessor/dist/subpath-entrypoints/*"
-      ],
-      "@/*": [
-        "src/*"
-      ],
-    },
-    "moduleResolution": "node"
+      "@e2e/*": ["./*"],
+      "@/*": ["../../src/*"]
+    }
   },
-  "include": [
-    "./**/*.ts",
-    "./node_modules/cypress"
-  ],
-  "exclude": [
-    "./node_modules"
-  ]
+  "include": ["./**/*.ts"]
 }
